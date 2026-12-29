@@ -157,3 +157,21 @@
  .mz .tale,.mz .chart-fig,.mz .duel,.mz .figures,.mz .paper-card,.mz .hero{break-inside:avoid;margin-block:5mm}
  .mz .tale h2,.mz .chart-fig h2{font-size:15pt}
 }
+/* Paper title as heading, editorial headline as subtitle */
+.mz h1[id]{font-size:clamp(28px,5cqi,46px);line-height:1.1;letter-spacing:-.03em;margin-bottom:14px}
+.mz h1[id].t-l{font-size:clamp(25px,4.1cqi,38px);line-height:1.14}.mz h1[id].t-xl{font-size:clamp(23px,3.4cqi,31px);line-height:1.18;letter-spacing:-.02em}
+.mz .hero h1[id],.mz .qa-head h1[id],.mz-brief h1[id]{font-size:clamp(24px,3.7cqi,36px)}.mz .hero h1[id].t-xl,.mz .qa-head h1[id].t-xl,.mz-brief h1[id].t-xl{font-size:clamp(21px,3cqi,28px)}
+.mz .subtitle{font:700 clamp(20px,2.7cqi,26px)/1.3 var(--serif);letter-spacing:-.02em;color:var(--section);margin:0 0 16px;text-wrap:balance}
+.mz .subtitle em{font-style:normal;background:linear-gradient(transparent 80%,#f6dd8b 80%,#f6dd8b 97%,transparent 97%)}
+.mz-plate .subtitle{text-align:center;max-width:760px;margin-inline:auto}
+/* Figures taken from the papers */
+.mz .side.wide,.mz.flip .side.wide{grid-template-columns:minmax(0,1fr)}.mz .side.wide .edPlate,.mz.flip .side.wide .edPlate{order:0}
+@media(min-width:760px){.mz .side.wide>:not(.edPlate){columns:2;column-gap:36px}.mz .side.wide p{break-inside:avoid;margin-top:0}}
+.edPlate svg,#detail .plate svg{display:block;width:100%;height:auto}
+#detail .plate{min-width:800px}
+.mz .play .clock-photo{display:block;width:100%;max-width:300px;aspect-ratio:1;object-fit:contain;margin:auto}
+@media print{
+ .mz h1[id]{font-size:22pt}.mz h1[id].t-l,.mz .hero h1[id],.mz .qa-head h1[id],.mz-brief h1[id]{font-size:18pt}.mz h1[id].t-xl,.mz .hero h1[id].t-xl,.mz .qa-head h1[id].t-xl,.mz-brief h1[id].t-xl{font-size:15pt}
+ .mz .subtitle{font-size:14pt;margin-bottom:3mm}
+ .mz h2,.mz h3{break-after:avoid;break-inside:avoid}
+}

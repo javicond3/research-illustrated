@@ -118,3 +118,10 @@
  .book-index .article-link{padding:.7mm 0;font-size:10pt}
  .book-index .article-year{font-size:10pt}
 }
+
+/* Full-book PDF, assembled by printBook() in site.js. */
+@media screen{#book-print{display:none}}
+@media print{
+ body.print-book>:not(#book-print){display:none!important}
+ #book-print .sheet{break-before:page}
+}

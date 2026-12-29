@@ -6,8 +6,8 @@ const tr=(a,b)=>lang==='es'?a:b,fmt=n=>String(n).padStart(2,'0');
 function focusPlate(n){
  const d=$('#detail'),f=$('.translation:not([hidden]) .edPlate');
  if(!f)return;
- const svg=f.querySelector('svg').cloneNode(true),cap=f.querySelector('figcaption').cloneNode(true);
- cap.querySelector('button')?.remove();const fig=d.querySelector('figure');fig.replaceChildren(svg,cap);
+ const plate=document.createElement('div'),cap=f.querySelector('figcaption').cloneNode(true);
+ plate.className='plate';plate.append(...[...f.querySelector('.viewPlate').childNodes].map(x=>x.cloneNode(true)));cap.querySelector('button')?.remove();const fig=d.querySelector('figure');fig.replaceChildren(plate,cap);
  d.querySelector('button').textContent=tr('Cerrar','Close')+' ×';d.setAttribute('aria-label',tr('Figura ampliada','Enlarged figure'));d.showModal();fig.scrollLeft=0;
 }
 
@@ -81,3 +81,51 @@ document.querySelectorAll('.catalogue-filter').forEach(input=>input.addEventList
 }));
 function scrollCatalogue(){if(location.hash==='#catalogue')document.querySelector('.translation:not([hidden]) .catalogue')?.scrollIntoView()}
 window.addEventListener('hashchange',scrollCatalogue);scrollCatalogue();
+
+/* Full-book PDF: gather the cover, index and every article in the current language, then print. */
+async function buildBook(progress=()=>{}){
+ const prefix=document.body.dataset.prefix||'',base=new URL(prefix||'./',location.href),paths=['index.html',...BOOK_CHAPTERS.flatMap(c=>c.items.map(a=>a.path))];
+ const views=Array(paths.length);let next=0,done=0;
+ const worker=async()=>{while(next<paths.length){
+   const i=next++,r=await fetch(new URL(paths[i],base));
+   if(!r.ok)throw new Error(paths[i]+': '+r.status);
+   const view=new DOMParser().parseFromString(await r.text(),'text/html').querySelector('.translation[data-language="'+lang+'"]');
+   if(!view)throw new Error(paths[i]);
+   view.hidden=false;views[i]=document.adoptNode(view);progress(++done,paths.length);
+ }};
+ await Promise.all(Array.from({length:8},worker));
+ views.forEach((v,i)=>v.querySelectorAll('img[src]').forEach(m=>{m.src=new URL(m.getAttribute('src'),new URL(paths[i],base)).href}));
+ views.forEach((v,i)=>v.querySelectorAll('image[href]').forEach(m=>m.setAttribute('href',new URL(m.getAttribute('href'),new URL(paths[i],base)).href)));
+ // Links between articles become jumps inside the PDF; the rest become absolute.
+ const ids=new Map(paths.map((p,i)=>[new URL(p,base).pathname,views[i].querySelector('.sheet')?.id]));
+ views.forEach((v,i)=>v.querySelectorAll('a[href]').forEach(a=>{
+   const href=a.getAttribute('href');if(href.startsWith('#'))return;
+   const u=new URL(href,new URL(paths[i],base)),id=u.origin===location.origin&&ids.get(u.pathname);
+   a.setAttribute('href',id?'#'+id:u.href);
+ }));
+ if(!document.querySelector('link[href*="magazine.css"]'))await new Promise((ok,ko)=>{
+   const l=document.createElement('link');l.rel='stylesheet';l.href=new URL('assets/magazine.css'+new URL(document.querySelector('link[href*="style.css"]').href).search,base).href;l.onload=ok;l.onerror=ko;document.head.append(l);
+ });
+ const book=document.createElement('div');book.id='book-print';book.lang=lang;book.append(...views);
+ // First in the body, so in-PDF links resolve here and not to the hidden page behind.
+ document.body.prepend(book);document.body.classList.add('print-book');
+ await Promise.all([...book.querySelectorAll('img')].map(m=>m.decode().catch(()=>{throw new Error(m.src)})));
+ await Promise.all([...new Set([...book.querySelectorAll('image[href]')].map(m=>m.getAttribute('href')))].map(u=>{const m=new Image();m.src=u;return m.decode().catch(()=>{throw new Error(u)})}));
+ return book;
+}
+async function printBook(button){
+ if(button.disabled)return;
+ const label=button.querySelector('span'),title=document.title;
+ button.disabled=true;
+ try{
+   const book=await buildBook((n,total)=>{label.textContent=tr('Preparando ','Preparing ')+n+'/'+total});
+   document.title='Research Illustrated - Javier Conde ('+lang.toUpperCase()+')';
+   window.addEventListener('afterprint',()=>{book.remove();document.body.classList.remove('print-book');document.title=title},{once:true});
+   window.print();
+ }catch(e){
+   console.error(e);
+   alert(location.protocol==='file:'
+     ?tr('El PDF completo solo se puede generar desde la web publicada o un servidor local, no abriendo el archivo directamente.','The full PDF needs the published site or a local server; it cannot be built from a file opened directly.')
+     :tr('No se han podido cargar todos los artículos. Inténtalo de nuevo.','Some articles could not be loaded. Please try again.'));
+ }finally{button.disabled=false;label.textContent=label.dataset[lang]}
+}

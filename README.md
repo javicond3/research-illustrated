@@ -13,8 +13,17 @@ A bilingual visual research magazine, organised by theme, with a separate HTML p
 - `assets/magazine.css`: the eight article layouts (feature, infographic, numbers, story, head to head, questions, essay, brief), charts and interactive pieces.
 - `assets/site.js`: language selection, figure zoom, side index and search.
 - `assets/play.js`: interactive pieces, loaded only by the nine articles that use one. Example values are labelled as such; result charts cite the table or section of the paper.
+- `assets/figures/`: the redrawn clocks of the interactive piece. All other figures are inline SVG drawn for this site; none embeds photos or images from the papers or their datasets. Each caption cites its source.
 - `assets/navigation.js`: bilingual sidebar index shown on every article page.
-- Print / Imprimir A4: browser printing for the current page; no downloadable book PDFs.
+- Full PDF / PDF completo: the button gathers the cover, the index and all 87 articles in the current language and opens the browser print dialog (choose "Save as PDF"). It needs the published site or a local server, not `file://`. To print a single article, use the browser's own print command (Ctrl/Cmd+P).
+
+Each article uses the paper title as its heading and the editorial headline as its subtitle (`.subtitle`).
+
+CSS and JS links carry a version (`?v=…`) so browsers never mix new pages with an old cached stylesheet. After editing any file in `assets/`, change that value in every HTML file:
+
+```sh
+perl -pi -e 's/\?v=\w+/?v=NEW/g' index.html 404.html papers/*.html
+```
 
 To add a publication, add a new article file, update the index and `assets/navigation.js` in both languages, and update the previous/next links for the relevant neighbours. Keep existing descriptive slugs and filenames stable.
 
