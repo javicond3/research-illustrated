@@ -175,3 +175,38 @@
  .mz .subtitle{font-size:14pt;margin-bottom:3mm}
  .mz h2,.mz h3{break-after:avoid;break-inside:avoid}
 }
+/* Magazine stories: continuous narrative, two whole A4 pages in the PDF */
+.mag .top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:30px;align-items:center}.mag .top.solo{display:block}
+.mag .kicker{margin-bottom:18px}.mag .stand{margin-bottom:14px}.mag .who{margin:0}
+.mag-panel .top{background:var(--tint);padding:34px}
+.mag-center .top{text-align:center}.mag-center .top.solo>*{max-width:800px;margin-inline:auto}.mag-center .kicker{justify-content:center}
+.mag-plain .top{border-bottom:2px solid var(--ink);padding-bottom:24px}
+.mag .opening{font:27px/1.42 var(--serif);letter-spacing:-.012em;margin:32px 0}.mag .opening p{margin:0;text-wrap:pretty}
+.mag .flow{columns:2;column-gap:38px;margin:30px 0;hyphens:auto}.mag .flow p{margin:0;text-indent:1.3em;orphans:2;widows:2}
+.mag .flow>p:first-child,.mag .flow h2+p{text-indent:0}
+.mag .flow h2{font-size:1.32em;margin:1.05em 0 .35em;break-after:avoid;hyphens:none;text-wrap:balance}.mag .flow>h2:first-child{margin-top:0}
+.mag .drop>p:first-child::first-letter{font-size:4.1em;padding:.07em .09em 0 0}
+.mag blockquote{border-block:2px solid var(--section);padding:22px 0;margin:36px auto}
+.mag .edPlate,.mag .chart-fig{margin:34px 0}.mag .edPlate{margin-inline:auto}
+.mag .colophon{border-top:1px solid var(--line);padding-top:14px;margin-top:40px;font:14px/1.5 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.mag .colophon p,.mag .colophon .ref-links{margin:0}
+@container (max-width:640px){.mag .top{grid-template-columns:minmax(0,1fr)}.mag .top .art{max-width:190px;margin:auto}.mag-panel .top{padding:24px 20px}.mag .flow{columns:1}.mag .opening{font-size:23px}}
+@media print{
+ .mag .pg{height:274mm;display:flex;flex-direction:column;justify-content:space-between;break-after:page;break-inside:avoid;font-size:var(--f,10.6pt);line-height:var(--lh,1.45)}
+ .mag .pg:last-child{break-after:auto}
+ .mag .pg>*{margin:0!important;flex:none}.mag .pg>*+*{margin-top:4.5mm!important}.mag .pg>.edPlate{margin-inline:auto!important}
+ .mag-panel .top{padding:6mm}.mag .top{gap:6mm}.mag-plain .top{padding-bottom:4mm}.mag .kicker{font-size:7.5pt;margin-bottom:3mm}.mag .stand{font-size:12pt;margin-bottom:2.5mm}.mag .who{font-size:8.5pt}
+ .mag h1[id]{font-size:21pt!important}.mag h1[id].t-l{font-size:18pt!important}.mag h1[id].t-xl{font-size:15.5pt!important}
+ .mag .opening{font-size:16pt;line-height:1.36}.mag .flow{column-gap:7mm}.mag .flow h2{font-size:1.28em}
+ .mag blockquote{font-size:16pt;padding:3.5mm 0}
+ .mag .edPlate{max-width:none;width:100%}.mag .edPlate figcaption,.mag .chart-fig figcaption{font-size:8pt;padding-top:1.5mm}.mag .chart-fig h2{font-size:13pt}.mag .chart-sub,.mag .legend{font-size:8.5pt;margin-bottom:1.5mm}.mag .row{font-size:8.5pt;padding:1.2mm 0;grid-template-columns:52mm 1fr}.mag .bar{height:4mm}.mag .bar i{height:3.2mm}
+ .mag .colophon{font-size:8pt;padding-top:2mm;gap:1mm 6mm}.mag .colophon .ref-links{display:flex!important;gap:4mm}.mag .colophon .ref-link{border:0;background:none;padding:0;font-size:8pt;text-decoration:underline}
+}
+/* Link to a live viewer or demo of the paper */
+.mag .viewer{background:var(--tint);border-left:5px solid var(--section);padding:16px 20px;margin:32px 0;font:16px/1.5 var(--sans)}.mag .viewer p{margin:0 0 4px}
+.mag .viewer a{font-weight:700;color:var(--section);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+@media print{.mag .viewer{padding:2.5mm 4mm;font-size:9pt;line-height:1.4}.mag .viewer a{font-size:9pt}}
+/* Footnotes that cite another article of the site */
+.mag .fn{font:600 .68em/0 var(--sans);margin-left:.1em}.mag .fn a{color:var(--section);text-decoration:none;padding:.4em .15em}
+.mag .notes{border-top:1px solid var(--line);margin-top:36px;padding-top:12px;font:14px/1.5 var(--sans);color:var(--muted)}.mag .notes p{margin:0 0 4px}.mag .notes a{color:var(--section);overflow-wrap:anywhere}.mag .notes+.colophon{margin-top:16px}
+@media print{.mag .notes{margin-top:3mm;padding-top:1.5mm;font-size:8pt;line-height:1.35}.mag .notes p{margin:0 0 .6mm}.mag .notes+.colophon{margin-top:2mm}}
